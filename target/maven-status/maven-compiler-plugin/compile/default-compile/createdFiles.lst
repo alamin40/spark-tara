@@ -1,0 +1,10 @@
+org/example/tara/ProposerLogic.class
+org/example/tara/ExecutorLogic.class
+org/example/tara/RequestSourceLogic.class
+org/example/SparkStreamingCounter.class
+org/example/tara/TaraMessage.class
+org/example/tara/CommitterLogic.class
+org/example/tara/TaraSparkApp.class
+org/example/MicroBatchExample.class
+org/example/tara/ReplySinkLogic.class
+org/example/FileProducerNode.class
