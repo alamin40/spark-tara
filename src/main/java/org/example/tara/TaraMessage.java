@@ -50,15 +50,20 @@ public class TaraMessage implements Serializable {
      * For now we use a very simple format: "instanceId|type|payload"
      */
     public static TaraMessage fromRawString(String line) {
-        if (line == null) {
+        if (line == null || line.isBlank()) {
             return new TaraMessage("unknown", "UNKNOWN", "");
         }
-        String[] parts = line.split("\\|", 3);
-        String inst = parts.length > 0 ? parts[0] : "default";
-        String t = parts.length > 1 ? parts[1] : "REQUEST";
-        String p = parts.length > 2 ? parts[2] : "";
+
+        // Split by comma instead of '|'
+        String[] parts = line.split(",", 3);
+
+        String inst = parts.length > 0 ? parts[0].trim() : "default";
+        String t    = parts.length > 1 ? parts[1].trim() : "REQUEST";
+        String p    = parts.length > 2 ? parts[2].trim() : "";
+
         return new TaraMessage(inst, t, p);
     }
+
 
     @Override
     public String toString() {
